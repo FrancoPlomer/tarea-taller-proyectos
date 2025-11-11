@@ -1,0 +1,45 @@
+.login-container {
+    display: flex;
+    padding-top: 2rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-login-container {
+    width: 40%;
+    box-shadow: 0 2px 2px #000;
+    border-width: 2px;
+    background-color: black;
+    border-color: #C6A664;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-body > p {
+    color: #ffffff;
+    font-size: medium;
+    text-align: center;
+    font-weight: lighter;
+}
+
+.card-input-groups {
+    margin-top: 1rem;
+    width: 100%;
+    gap: 10px;
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-input-user, .card-input-password {
+    width: 15rem;
+}
+
+.card-input-groups > button {
+    margin-top: 1rem;
+}
