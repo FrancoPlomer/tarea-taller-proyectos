@@ -4,13 +4,29 @@ const db = DB('./database.db')
 
 const getClientes = () => db.prepare('SELECT * FROM clientes').all();
 
-const getClienteById = (id) =>
-  db.prepare('SELECT * FROM clientes WHERE id_cliente = ?').get(id);
+const getClienteByCredentials = (credentials) =>{
+
+  const perValuesCredentials = Object.entries(credentials);
+
+  let queryResult;
+  for(const [key, value] of perValuesCredentials) {
+    const result = db.prepare(`SELECT * FROM clientes WHERE ${key} = ?`).get(value);
+    if(result) {
+      queryResult = {
+        value,
+        result
+      };
+      break;
+    }
+  }
+
+  return queryResult;
+}
 
 const addCliente = (cliente) =>
   db.prepare(
-    `INSERT INTO clientes (nombre, correo, telefono, contraseña)
-     VALUES (@nombre, @correo, @telefono, @contraseña)`
+    `INSERT INTO clientes (nombre, correo, contraseña)
+     VALUES (@nombre, @correo, @contraseña)`
   ).run(cliente);
 
 const updateCliente = (cliente) =>
@@ -56,13 +72,13 @@ const getTurnos = () =>
 
 const addTurno = (turno) =>
   db.prepare(
-    `INSERT INTO turnos (id_turno, id_cliente, id_profesional, id_servicio, fecha, hora)
-     VALUES (@id_turno, @id_cliente, @id_profesional, @id_servicio, @fecha, @hora)`
+    `INSERT INTO turnos (id_cliente, id_profesional, id_servicio, fecha)
+     VALUES (@id_cliente, @id_profesional, @id_servicio, @fecha)`
   ).run(turno);
 
 export const queries = {
   getClientes,
-  getClienteById,
+  getClienteByCredentials,
   addCliente,
   updateCliente,
   deleteCliente,

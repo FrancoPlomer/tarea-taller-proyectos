@@ -9,10 +9,12 @@
 .card-reserve-container {
     width: 40%;
     box-shadow: 0 2px 2px #000;
-    background-color: #000;
+    background-color: #1d1d1d;
     border-color: #C6A664;
     border-radius: 20px;
     border-width: 2px;
+    padding-left: 3rem;
+    padding-right: 3rem;
 }
 
 .card-container-calendar {
@@ -29,4 +31,7 @@
     align-items: center;
     flex-direction: column;
     justify-content: center;
+}
+
+.form-select {
 }

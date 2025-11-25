@@ -8,8 +8,8 @@
 .card-login-container {
     width: 40%;
     box-shadow: 0 2px 2px #000;
-    border-width: 2px;
-    background-color: black;
+    border-width: 1px;
+    background-color: rgb(29, 28, 28);
     border-color: #C6A664;
     border-radius: 20px;
     display: flex;

@@ -9,31 +9,28 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/clientes', (req, res) => res.json(queries.getClientes()));
-app.post('/clientes', (req, res) => {
+app.post('/searchClient', async(req, res) => {
   try {
-    queries.addCliente(req.body);
-    res.json({ message: 'Cliente agregado' });
+    const response = await queries.getClienteByCredentials(req.body);
+    res.json(response).status(Boolean(response?.length) ? 200 : 204);
+  } catch (error) {
+    console.error(error)
+  }
+})
+app.post('/clientes', async (req, res) => {
+  try {
+    await queries.addCliente(req.body);
+    const user = await queries.getClienteByCredentials(req.body);
+    res.json(user);
   } catch (error) {
     console.error(error)
   }
 });
 
 app.get('/profesionales', (req, res) => res.json(queries.getProfesionales()));
-app.post('/profesionales', (req, res) => {
-  queries.addProfesional(req.body);
-  res.json({ message: 'Profesional agregado' });
-});
 
 app.get('/servicios', (req, res) => res.json(queries.getServicios()));
-app.post('/servicios', (req, res) => {
-  queries.addServicio(req.body);
-  res.json({ message: 'Servicio agregado' });
-});
 
 app.get('/turnos', (req, res) => res.json(queries.getTurnos()));
-app.post('/turnos', (req, res) => {
-  queries.addTurno(req.body);
-  res.json({ message: 'Turno agregado' });
-});
 
 app.listen(3001, () => console.log('Servidor en http://localhost:3001'));

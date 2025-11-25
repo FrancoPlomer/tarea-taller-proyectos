@@ -8,7 +8,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: black;
+    background-color: rgb(22, 21, 21);
+    border-top: 1px solid #C6A664;
+    border-bottom: 1px solid #C6A664;
 }
 
 .header-actions {
@@ -38,4 +40,12 @@ nav {
     gap: 1rem;
     display: flex;
     margin-right: 1rem;
+}
+.user-items-container {
+    display: flex;
+    gap: 5px;
+    margin-right: 10px;
+}
+.user-items-container > span {
+    color: #fff;
 }

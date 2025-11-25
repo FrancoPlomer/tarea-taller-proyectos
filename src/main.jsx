@@ -8,12 +8,15 @@ import 'bootstrap/dist/js/bootstrap.bundle.min';
 import './main.css';
 
 import App from './App.jsx';
+import { UserProvider } from './context/index.js';
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <UserProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </UserProvider>
   </StrictMode>,
 )
